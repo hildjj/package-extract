@@ -153,6 +153,6 @@ test('unlessPreRelease invalid', async () => {
     unlessPreRelease: true,
   };
 
-  await assert.rejects(() => packageExtract(opts));
+  await assert.rejects(() => packageExtract(opts), {message: 'Invalid version syntax: aa'});
   assert.equal(out, '');
 });
